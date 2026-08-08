@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏴‍☠️ Recrutamento - RELL Seas Melhorado</title>
+    <style>
+        /* ========== ESTILO VISUAL (A CARA DO JOGO) ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0f1e; /* Azul marinho profundo */
+            background-image: radial-gradient(circle at 10% 20%, #1a2a4a, #050a12);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(20, 30, 50, 0.85);
+            backdrop-filter: blur(10px);
+            border: 2px solid #f6c978; /* Dourado pirata */
+            border-radius: 30px;
+            max-width: 750px;
+            width: 100%;
+            padding: 40px 35px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(246, 201, 120, 0.2);
+            color: #f0f4fa;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed #f6c978;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f6c978, #e6a53c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px #f6c97850;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #aac0e6;
+            font-size: 0.95rem;
+            margin-top: 8px;
+            -webkit-text-fill-color: #aac0e6;
+        }
+
+        .header .emoji-ship {
+            font-size: 2.5rem;
+            display: block;
+            -webkit-text-fill-color: initial;
+        }
+
+        /* ===== REQUISITOS EM DESTAQUE ===== */
+        .requisitos-box {
+            background: #111b2e;
+            border-left: 6px solid #f6c978;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .requisitos-box strong {
+            color: #f6c978;
+        }
+
+        .requisitos-box .destaque {
+            color: #ffb347;
+            font-weight: bold;
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #d6e4ff;
+            font-size: 0.95rem;
+        }
+
+        label .obrigatorio {
+            color: #ff6b6b;
+            margin-left: 4px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #2d4066;
+            background: #0f182b;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #f6c978;
+            box-shadow: 0 0 0 3px #f6c97830;
+            background: #141f36;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        select option {
+            background: #0f182b;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #111b2e;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid #2d4066;
+        }
+
+        .checkbox-group input {
+            width: 22px;
+            height: 22px;
+            accent-color: #f6c978;
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        /* ===== BOTÃO ===== */
+        .btn-enviar {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(145deg, #f6c978, #d48c2c);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #0a0f1e;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 6px 0 #7a4f15;
+            margin-top: 15px;
+        }
+
+        .btn-enviar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #7a4f15;
+            background: linear-gradient(145deg, #ffdf8a, #e6a53c);
+        }
+
+        .btn-enviar:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #7a4f15;
+        }
+
+        /* ===== MENSAGEM DE SUCESSO ===== */
+        .popup {
+            display: none;
+            margin-top: 25px;
+            background: #1b3a2b;
+            border: 2px solid #4caf50;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            color: #b9f5d0;
+            font-weight: 500;
+        }
+
+        .popup.mostrar {
+            display: block;
+        }
+
+        .popup span {
+            font-size: 2rem;
+            display: block;
+        }
+
+        .popup .dica {
+            color: #f6c978;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            background: #0f1f1a;
+            padding: 10px;
+            border-radius: 10px;
+            word-break: break-all;
+        }
+
+        /* ===== RODAPÉ ===== */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #4a6085;
+            border-top: 1px solid #1f2d45;
+            padding-top: 20px;
+        }
+
+        .footer strong {
+            color: #7a96c7;
+        }
+
+        /* Responsivo */
+        @media (max-width: 500px) {
+            .container { padding: 20px 15px; }
+            .header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- CABEÇALHO COM A IDENTIDADE VISUAL -->
+        <div class="header">
+            <span class="emoji-ship">🏴‍☠️⚓</span>
+            <h1>RELL SEAS: LEGACY</h1>
+            <p>🌊 <strong style="color:#f6c978;">A Cara & A Identidade</strong> – Time de Criação Jovem</p>
+            <p style="font-size:0.85rem; color:#889bc2;">Estilo: Anime Épico × Azul Oceânico × Dourado Pirata</p>
+        </div>
+
+        <!-- REQUISITOS (VISÍVEL PARA TODO MUNDO) -->
+        <div class="requisitos-box">
+            <strong>📋 ANTES DE PREENCHER, LEIA:</strong><br>
+            ✅ Buscamos jovens de <strong>10 a 16 anos</strong> com vontade de aprender.<br>
+            🎨 <span class="destaque">"A CARA E A IDENTIDADE"</span>: Você precisa mostrar referências visuais e sugerir um nome original para o jogo!<br>
+            🤝 Dividimos os lucros futuros (RevShare) – ninguém paga nada agora.<br>
+            🚫 <strong style="color:#ff6b6b;">NUNCA</strong> compartilhe senhas ou o arquivo do jogo. Segurança em 1º lugar!
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="formRecrutamento">
+            <div class="form-group">
+                <label>🎮 Nome no Roblox <span class="obrigatorio">*</span></label>
+                <input type="text" id="nome" placeholder="Seu usuário do Roblox" required>
+            </div>
+
+            <div class="form-group">
+                <label>📅 Sua idade <span class="obrigatorio">*</span></label>
+                <input type="number" id="idade" placeholder="Ex: 12" min="8" max="99" required>
+            </div>
+
+            <div class="form-group">
+                <label>🛠️ Cargo desejado <span class="obrigatorio">*</span></label>
+                <select id="cargo" required>
+                    <option value="">Selecione...</option>
+                    <option value="Construtor (Builder)">🏗️ Construtor (Builder) - Faz ilhas e cenários</option>
+                    <option value="Aprendiz de Programador">💻 Aprendiz de Programador (Lua)</option>
+                    <option value="Testador/Feedback">🐞 Testador/Feedback - Acha bugs</option>
+                    <option value="Diretor de Estilo">🎨 Diretor de Estilo - Cuida da identidade visual</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>⚡ Já fez algo no Roblox Studio? <span class="obrigatorio">*</span></label>
+                <select id="experiencia" required>
+                    <option value="">Escolha...</option>
+                    <option value="Nunca nem abri">Nunca nem abri</option>
+                    <option value="Já mexi um pouco">Já mexi um pouco (só coloquei peças)</option>
+                    <option value="Sei construir bem">Sei construir bem</option>
+                    <option value="Sei programar scripts básicos">Sei programar scripts básicos</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🖼️ Link do seu Avatar (ou print, cole o link) <span class="obrigatorio">*</span></label>
+                <input type="text" id="avatar" placeholder="https://www.roblox.com/users/..." required>
+            </div>
+
+            <!-- DESAFIO DA IDENTIDADE (A CARA) -->
+            <div class="form-group">
+                <label>🌈 SUGESTÃO DE NOME PARA O JOGO (SEJA CRIATIVO!) <span class="obrigatorio">*</span></label>
+                <input type="text" id="nomeJogo" placeholder="Ex: Storm Tides, Seas Reborn, Legendary Oceans..." required>
+            </div>
+
+            <div class="form-group">
+                <label>🖼️ LINK das 3 imagens de referência (estilo visual que você acha legal) <span class="obrigatorio">*</span></label>
+                <input type="text" id="referencias" placeholder="Cole os links aqui (separados por vírgula)" required>
+            </div>
+
+            <div class="form-group">
+                <label>💬 Na sua opinião, o que deixa um jogo BONITO ou FEIO? <span class="obrigatorio">*</span></label>
+                <textarea id="opiniao" placeholder="Ex: Cores combinando, ilhas detalhadas, menus limpos..." required></textarea>
+            </div>
+
+            <!-- REGRAS -->
+            <div class="checkbox-group">
+                <input type="checkbox" id="aceitaRegras" required>
+                <label for="aceitaRegras">✅ Eu concordo em <strong>respeitar as regras, votar em grupo</strong> e <strong style="color:#ff6b6b;">NUNCA passar a senha do jogo</strong> para ninguém. <span class="obrigatorio">*</span></label>
+            </div>
+
+            <button type="submit" class="btn-enviar">⚓ ENVIAR INSCRIÇÃO ⚓</button>
+        </form>
+
+        <!-- POPUP DE SUCESSO -->
+        <div id="popupSucesso" class="popup">
+            <span>🏴‍☠️ INSCRIÇÃO PRONTA!</span>
+            <p>Sua candidatura foi gerada! Copie o texto abaixo e cole <strong>no grupo do WhatsApp</strong> para os outros membros votarem em você.</p>
+            <div class="dica" id="textoCopiado"></div>
+            <button onclick="copiarTexto()" style="margin-top:15px; padding:10px 25px; background:#f6c978; border:none; border-radius:30px; font-weight:bold; color:#0a0f1e; cursor:pointer;">📋 COPIAR TEXTO</button>
+        </div>
+
+        <div class="footer">
+            ⚔️ <strong>#RELLSeasMelhorado</strong> • Projeto feito com 💙 por fãs, para fãs.
+        </div>
+    </div>
+
+    <script>
+        // ==================================================
+        // SISTEMA DE RECRUTAMENTO - SALVA E GERA TEXTO
+        // ==================================================
+
+        const form = document.getElementById('formRecrutamento');
+        const popup = document.getElementById('popupSucesso');
+        const textoCopiado = document.getElementById('textoCopiado');
+
+        // Quando enviar o formulário
+        form.addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Evita recarregar a página
+
+            // Pegar os valores
+            const nome = document.getElementById('nome').value.trim();
+            const idade = document.getElementById('idade').value;
+            const cargo = document.getElementById('cargo').value;
+            const experiencia = document.getElementById('experiencia').value;
+            const avatar = document.getElementById('avatar').value.trim();
+            const nomeJogo = document.getElementById('nomeJogo').value.trim();
+            const referencias = document.getElementById('referencias').value.trim();
+            const opiniao = document.getElementById('opiniao').value.trim();
+            const aceita = document.getElementById('aceitaRegras').checked;
+
+            // Validar se tudo foi preenchido
+            if (!nome || !idade || !cargo || !avatar || !nomeJogo || !referencias || !opiniao) {
+                alert('⚠️ Preencha todos os campos com * (obrigatório) antes de enviar!');
+                return;
+            }
+
+            if (!aceita) {
+                alert('⚠️ Você precisa aceitar as regras marcando o checkbox!');
+                return;
+            }
+
+            // Montar o texto bonitinho para colar no WhatsApp
+            const mensagem = 
+`🏴‍☠️ *NOVA INSCRIÇÃO - RELL SEAS LEGACY* 🏴‍☠️
+
+🎮 Nome: ${nome}
+📅 Idade: ${idade} anos
+🛠️ Cargo: ${cargo}
+⚡ Experiência: ${experiencia}
+🖼️ Avatar: ${avatar}
+
+🌊 *DESAFIO DA IDENTIDADE (A CARA):*
+🌈 Nome sugerido: ${nomeJogo}
+🖼️ Referências: ${referencias}
+💬 Opinião sobre visual: ${opiniao}
+
+✅ Regras aceitas: SIM
+
+🗳️ *Votação:* Mande esse texto no grupo e peça o voto SIM de 3 membros!
+`;
+
+            // Exibir o popup com o texto
+            textoCopiado.innerText = mensagem;
+            popup.classList.add('mostrar');
+
+            // Rolar a página até o popup para o candidato ver
+            popup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Função para copiar o texto
+        function copiarTexto() {
+            const texto = textoCopiado.innerText;
+            navigator.clipboard.writeText(texto).then(() => {
+                alert('📋 Texto copiado com sucesso! Agora cole no grupo do WhatsApp.');
+            }).catch(() => {
+                // Fallback para navegadores antigos
+                const area = document.createElement('textarea');
+                area.value = texto;
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                document.body.removeChild(area);
+                alert('📋 Texto copiado! Cole no grupo do WhatsApp.');
+            });
+        }
+
+        // Se não funcionar o clipboard, deixa o botão de copiar visível.
+        console.log('⚓ Sistema de Recrutamento carregado!');
+    </script>
+
+</body>
+</html>
