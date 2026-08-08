@@ -84,6 +84,11 @@
             font-weight: bold;
         }
 
+        .requisitos-box a {
+            color: #4fc3f7;
+            text-decoration: underline;
+        }
+
         /* ===== FORMULÁRIO ===== */
         .form-group {
             margin-bottom: 22px;
@@ -212,6 +217,36 @@
             padding: 10px;
             border-radius: 10px;
             word-break: break-all;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 14px 35px;
+            background: #25D366;
+            color: white;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #128C7E;
+            transition: 0.2s;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 0 #128C7E;
+            background: #2de072;
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #128C7E;
         }
 
         /* ===== RODAPÉ ===== */
@@ -222,6 +257,15 @@
             color: #4a6085;
             border-top: 1px solid #1f2d45;
             padding-top: 20px;
+        }
+
+        .footer a {
+            color: #4fc3f7;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
         }
 
         .footer strong {
@@ -246,13 +290,14 @@
             <p style="font-size:0.85rem; color:#889bc2;">Estilo: Anime Épico × Azul Oceânico × Dourado Pirata</p>
         </div>
 
-        <!-- REQUISITOS (VISÍVEL PARA TODO MUNDO) -->
+        <!-- REQUISITOS + LINK DO ZAP -->
         <div class="requisitos-box">
             <strong>📋 ANTES DE PREENCHER, LEIA:</strong><br>
             ✅ Buscamos jovens de <strong>10 a 16 anos</strong> com vontade de aprender.<br>
             🎨 <span class="destaque">"A CARA E A IDENTIDADE"</span>: Você precisa mostrar referências visuais e sugerir um nome original para o jogo!<br>
             🤝 Dividimos os lucros futuros (RevShare) – ninguém paga nada agora.<br>
-            🚫 <strong style="color:#ff6b6b;">NUNCA</strong> compartilhe senhas ou o arquivo do jogo. Segurança em 1º lugar!
+            🚫 <strong style="color:#ff6b6b;">NUNCA</strong> compartilhe senhas ou o arquivo do jogo. Segurança em 1º lugar!<br><br>
+            📱 <strong>👉 GRUPO OFICIAL DO WHATSAPP:</strong> <a href="https://chat.whatsapp.com/K1l2TFQXWDDBfmqGEB7tPx" target="_blank">Clique aqui para entrar agora</a> (é lá que você vai colar sua inscrição depois!)
         </div>
 
         <!-- FORMULÁRIO -->
@@ -319,16 +364,26 @@
             <button type="submit" class="btn-enviar">⚓ ENVIAR INSCRIÇÃO ⚓</button>
         </form>
 
-        <!-- POPUP DE SUCESSO -->
+        <!-- POPUP DE SUCESSO COM BOTÃO PARA O ZAP -->
         <div id="popupSucesso" class="popup">
             <span>🏴‍☠️ INSCRIÇÃO PRONTA!</span>
             <p>Sua candidatura foi gerada! Copie o texto abaixo e cole <strong>no grupo do WhatsApp</strong> para os outros membros votarem em você.</p>
+            
             <div class="dica" id="textoCopiado"></div>
-            <button onclick="copiarTexto()" style="margin-top:15px; padding:10px 25px; background:#f6c978; border:none; border-radius:30px; font-weight:bold; color:#0a0f1e; cursor:pointer;">📋 COPIAR TEXTO</button>
+
+            <button onclick="copiarTexto()" style="margin-top:15px; padding:12px 30px; background:#f6c978; border:none; border-radius:30px; font-weight:bold; color:#0a0f1e; cursor:pointer; font-size:1rem;">📋 COPIAR TEXTO</button>
+
+            <!-- BOTÃO GIGANTE PARA O WHATSAPP -->
+            <br>
+            <a href="https://chat.whatsapp.com/K1l2TFQXWDDBfmqGEB7tPx" target="_blank" class="btn-whatsapp">
+                📱 IR PARA O GRUPO DO WHATSAPP
+            </a>
+            <p style="font-size:0.75rem; color:#7a9a7a; margin-top:10px;">Depois de copiar o texto, clique aqui e cole no grupo!</p>
         </div>
 
         <div class="footer">
-            ⚔️ <strong>#RELLSeasMelhorado</strong> • Projeto feito com 💙 por fãs, para fãs.
+            ⚔️ <strong>#RELLSeasMelhorado</strong> • Projeto feito com 💙 por fãs, para fãs.<br>
+            📱 Grupo WhatsApp: <a href="https://chat.whatsapp.com/K1l2TFQXWDDBfmqGEB7tPx" target="_blank">chat.whatsapp.com/K1l2TFQXWDDBfmqGEB7tPx</a>
         </div>
     </div>
 
@@ -399,7 +454,7 @@
         function copiarTexto() {
             const texto = textoCopiado.innerText;
             navigator.clipboard.writeText(texto).then(() => {
-                alert('📋 Texto copiado com sucesso! Agora cole no grupo do WhatsApp.');
+                alert('📋 Texto copiado com sucesso! Agora clique no botão "IR PARA O GRUPO" e cole lá.');
             }).catch(() => {
                 // Fallback para navegadores antigos
                 const area = document.createElement('textarea');
@@ -408,12 +463,11 @@
                 area.select();
                 document.execCommand('copy');
                 document.body.removeChild(area);
-                alert('📋 Texto copiado! Cole no grupo do WhatsApp.');
+                alert('📋 Texto copiado! Agora clique no botão "IR PARA O GRUPO" e cole lá.');
             });
         }
 
-        // Se não funcionar o clipboard, deixa o botão de copiar visível.
-        console.log('⚓ Sistema de Recrutamento carregado!');
+        console.log('⚓ Sistema de Recrutamento carregado com link do WhatsApp!');
     </script>
 
 </body>
